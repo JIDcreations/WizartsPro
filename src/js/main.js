@@ -202,8 +202,8 @@ function initPartnership() {
   // Pills slide from right
   document.querySelectorAll('.partnership-pill').forEach(pill => {
     const delay = parseInt(pill.dataset.delay || '0') / 1000;
-    gsap.from(pill, {
-      x: 90, opacity: 0, duration: 0.85, delay,
+    gsap.to(pill, {
+      x: 0, opacity: 1, duration: 0.85, delay,
       ease: 'power3.out',
       scrollTrigger: { trigger: '#partnership .partnership-right', start: 'top 80%' },
     });
@@ -291,8 +291,8 @@ function initProcess() {
   document.querySelectorAll('.process-step').forEach(step => {
     const delay = parseInt(step.dataset.delay || '0') / 1000;
 
-    gsap.from(step, {
-      y: 70, opacity: 0, duration: 0.9, delay,
+    gsap.to(step, {
+      y: 0, opacity: 1, duration: 0.9, delay,
       ease: 'power3.out',
       scrollTrigger: { trigger: '.process-steps', start: 'top 82%' },
     });
@@ -319,8 +319,8 @@ function initUsps() {
 
   document.querySelectorAll('.usp-item').forEach(item => {
     const delay = parseInt(item.dataset.delay || '0') / 1000;
-    gsap.from(item, {
-      x: -60, opacity: 0, duration: 0.8, delay,
+    gsap.to(item, {
+      x: 0, opacity: 1, duration: 0.8, delay,
       ease: 'power3.out',
       scrollTrigger: { trigger: '.usps-list', start: 'top 85%' },
     });
@@ -350,8 +350,8 @@ function initWaarom() {
 
   document.querySelectorAll('.pillar').forEach(pillar => {
     const delay = parseInt(pillar.dataset.delay || '0') / 1000;
-    gsap.from(pillar, {
-      y: 80, opacity: 0, duration: 1, delay,
+    gsap.to(pillar, {
+      y: 0, opacity: 1, duration: 1, delay,
       ease: 'power3.out',
       scrollTrigger: { trigger: '.pillars-grid', start: 'top 82%' },
     });
@@ -359,11 +359,11 @@ function initWaarom() {
     // Icon spin-in
     const icon = pillar.querySelector('.pillar-icon');
     if (icon) {
-      gsap.from(icon, {
-        scale: 0, rotateZ: -90, opacity: 0,
-        duration: 0.7, delay: delay + 0.15, ease: 'back.out(1.5)',
-        scrollTrigger: { trigger: '.pillars-grid', start: 'top 82%' },
-      });
+      gsap.fromTo(icon,
+        { scale: 0, rotateZ: -90, opacity: 0 },
+        { scale: 1, rotateZ: 0, opacity: 1, duration: 0.7, delay: delay + 0.15, ease: 'back.out(1.5)',
+          scrollTrigger: { trigger: '.pillars-grid', start: 'top 82%' } }
+      );
     }
   });
 }
@@ -382,6 +382,13 @@ function initContact() {
     scale: 1, opacity: 1, duration: 1.2,
     ease: 'power3.out',
     scrollTrigger: { trigger: '.contact-right', start: 'top 82%' },
+  });
+
+  // Person info fades in below image
+  gsap.to('.person-info', {
+    y: 0, opacity: 1, duration: 0.8,
+    ease: 'power3.out',
+    scrollTrigger: { trigger: '.contact-right', start: 'top 75%' },
   });
 
   // Person image floats up on scroll
