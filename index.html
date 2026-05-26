@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wizarts Pro — Het geheime ingrediënt voor agencies</title>
+  <link rel="icon" href="assets/svgs/WZ-ICON.svg" />
+  <link rel="stylesheet" href="https://use.typekit.net/ygi5aww.css" />
+  <link rel="stylesheet" href="src/css/main.css" />
+</head>
+<body data-theme="light">
+
+  <!-- ══ LOADER ══════════════════════════════════════════ -->
+  <div id="loader">
+    <div class="loader-inner">
+      <svg class="loader-logo" viewBox="0 0 50 49.3" xmlns="http://www.w3.org/2000/svg">
+        <path class="lp" fill="#AAA7F4" d="M.5,26.6c-.3,0-.6.3-.5.6,1.5,12.4,12.1,22,25,22l-7.8-22.6H.5Z"/>
+        <path class="lp" fill="#AAA7F4" d="M49.4,26.6h-16.5l-7.8,22.6c12.8,0,23.4-9.6,25-21.9,0-.4-.2-.7-.6-.7h0Z"/>
+        <path class="lp" fill="#AAA7F4" d="M25.5.4c-.2-.5-.9-.5-1,0l-8.2,23.7h17.4L25.5.4Z"/>
+      </svg>
+      <div class="loader-counter"><span id="loader-num">0</span><span class="loader-pct">%</span></div>
+    </div>
+    <div class="loader-bar"><div class="loader-bar-fill" id="loader-fill"></div></div>
+    <div class="loader-wipe"></div>
+  </div>
+
+  <!-- ══ CUSTOM CURSOR ═══════════════════════════════════ -->
+  <div id="cursor">
+    <div class="c-dot"></div>
+    <div class="c-ring"></div>
+    <span class="c-label"></span>
+  </div>
+
+  <!-- ══ WEBGL CANVAS ════════════════════════════════════ -->
+  <div id="canvas-container"></div>
+
+  <!-- ══ FIXED BACKGROUND GRADIENT ════════════════════════ -->
+  <div id="bg-gradient" aria-hidden="true"></div>
+
+  <!-- ══ FIXED FLOATING ELEMENTS ═══════════════════════════ -->
+  <div id="floating-layer" aria-hidden="true">
+    <div class="fl-obj fl-sphere" data-depth="0.025">
+      <div class="fl-float"><img src="assets/Elements/Sphere slight rotate A.gif" alt="" /></div>
+    </div>
+    <div class="fl-obj fl-cube" data-depth="0.04">
+      <div class="fl-float"><img src="assets/Elements/Cube Big Rotate Ramped A.gif" alt="" /></div>
+    </div>
+    <div class="fl-obj fl-x" data-depth="0.03">
+      <div class="fl-float"><img src="assets/Elements/X Orange.gif" alt="" /></div>
+    </div>
+    <div class="fl-obj fl-teal" data-depth="0.018">
+      <div class="fl-float fl-teal-shape"></div>
+    </div>
+  </div>
+
+  <!-- ══ SMOOTH SCROLL WRAPPER ═══════════════════════════ -->
+  <div id="smooth-wrapper">
+    <div id="smooth-content">
+
+      <!-- NAV ─────────────────────────────────────────── -->
+      <nav id="nav" aria-label="Hoofdnavigatie">
+        <a href="https://wizarts.be" class="nav-logo" aria-label="Wizarts home">
+          <img src="assets/svgs/LOGO-1.svg" alt="Wizarts" width="120" height="32" />
+        </a>
+        <ul class="nav-links" role="list">
+          <li><a href="#voor-wie">Voor wie</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#process">Aanpak</a></li>
+          <li><a href="#waarom">Waarom</a></li>
+        </ul>
+        <a href="#contact" class="btn btn-nav magnetic" data-cursor="Praten">
+          Boek een gesprek
+        </a>
+      </nav>
+
+      <!-- ══ HERO ════════════════════════════════════════ -->
+      <section id="hero" class="section" data-theme="light">
+
+        <!-- Centered hero content -->
+        <div class="hero-wrap">
+          <h1 class="hero-title">
+            <span class="split-line"><em class="split-words">Wizarts Pro:</em></span>
+            <span class="split-line"><em class="split-words hero-accent">Het geheime ingrediënt</em></span>
+            <span class="split-line"><em class="split-words hero-accent">voor agencies.</em></span>
+          </h1>
+
+          <p class="hero-sub reveal-up">
+            Lever sterke web- en printprojecten op, zonder extra werkkrachten
+            of technische kopzorgen. <strong>Wij zetten jouw creatieve visie feiloos
+            om in de praktijk,</strong> volledig white-label.
+          </p>
+
+          <div class="hero-actions reveal-up">
+            <a href="#contact" class="btn btn-primary magnetic" data-cursor="Let's go">
+              Vertel ons over jouw project
+            </a>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ══ LOGO TICKER ═════════════════════════════════ -->
+      <section id="logos" class="section section-logos" data-theme="light">
+        <p class="ticker-label">Een greep uit onze klanten</p>
+        <div class="ticker-track" aria-hidden="true">
+          <div class="ticker-inner">
+            <img src="assets/brands/certis.svg" alt="Certis" />
+            <img src="assets/brands/pro-honda.svg" alt="Pro Honda" />
+            <img src="assets/brands/weemaes.svg" alt="Weemaes" />
+            <img src="assets/brands/renault.svg" alt="Renault" />
+            <img src="assets/brands/juntas.svg" alt="Juntas" />
+            <img src="assets/brands/ostron.svg" alt="Ostron" />
+            <img src="assets/brands/dressr.svg" alt="Dressr" />
+            <img src="assets/brands/Next-UPS-15.svg" alt="Next UPS" />
+            <!-- Duplicate for infinite loop -->
+            <img src="assets/brands/certis.svg" alt="Certis" aria-hidden="true"/>
+            <img src="assets/brands/pro-honda.svg" alt="" aria-hidden="true"/>
+            <img src="assets/brands/weemaes.svg" alt="" aria-hidden="true"/>
+            <img src="assets/brands/renault.svg" alt="" aria-hidden="true"/>
+            <img src="assets/brands/juntas.svg" alt="" aria-hidden="true"/>
+            <img src="assets/brands/ostron.svg" alt="" aria-hidden="true"/>
+            <img src="assets/brands/dressr.svg" alt="" aria-hidden="true"/>
+            <img src="assets/brands/Next-UPS-15.svg" alt="" aria-hidden="true"/>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ VOOR WIE ════════════════════════════════════ -->
+      <section id="voor-wie" class="section" data-theme="light">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow reveal-up">Voor wie</span>
+            <h2 class="section-title split-words reveal-up">
+              Dit is Wizarts Pro<br/>voor jou.
+            </h2>
+          </div>
+
+          <div class="cards-grid">
+            <article class="card card-tilt" data-cursor="More">
+              <div class="card-num">01</div>
+              <h3 class="card-title">Creative agencies</h3>
+              <p class="card-body">Die meer kunnen verkopen zonder extra developers of productiegedoe. Jij focust op de klant — wij doen de rest.</p>
+              <div class="card-arrow">→</div>
+            </article>
+
+            <article class="card card-tilt" data-cursor="More">
+              <div class="card-num">02</div>
+              <h3 class="card-title">Design studio's</h3>
+              <p class="card-body">Met sterke designskills die iemand zoeken om het 1-op-1 perfect te bouwen. Pixel for pixel, zonder compromis.</p>
+              <div class="card-arrow">→</div>
+            </article>
+
+            <article class="card card-tilt" data-cursor="More">
+              <div class="card-num">03</div>
+              <h3 class="card-title">Groeiende agencies</h3>
+              <p class="card-body">Die deadlines willen halen, zonder quality issues of eindeloze back-and-forth. Betrouwbaar als eigen team.</p>
+              <div class="card-arrow">→</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ PARTNERSHIP (PURPLE TAKEOVER) ══════════════ -->
+      <section id="partnership" class="section section-paars" data-theme="dark">
+        <div class="container">
+          <div class="partnership-grid">
+            <div class="partnership-left">
+              <span class="eyebrow eyebrow-light reveal-up">Wat is Wizarts Pro?</span>
+              <h2 class="section-title section-title-light split-words reveal-up">
+                Een stille partner<br/>die levert.
+              </h2>
+              <p class="body-light reveal-up">
+                Wizarts Pro is een partnership-model waarbij je ons inschakelt als volledig ontzorgde uitvoerende partner — rechtstreeks met jouw klant, met respect voor jouw rol.
+              </p>
+              <a href="#contact" class="btn btn-light magnetic reveal-up" data-cursor="Start">
+                Start een gesprek
+              </a>
+            </div>
+            <div class="partnership-right">
+              <div class="partnership-pill reveal-up" data-delay="0">
+                <span class="pill-icon">🤝</span>
+                <span>Volledige ontzorging — wij dragen, jij schittert</span>
+              </div>
+              <div class="partnership-pill reveal-up" data-delay="100">
+                <span class="pill-icon">🔇</span>
+                <span>Stille partner — nooit op de voorgrond</span>
+              </div>
+              <div class="partnership-pill reveal-up" data-delay="200">
+                <span class="pill-icon">🎯</span>
+                <span>Pixel perfect — design is geen interpretatie</span>
+              </div>
+              <div class="partnership-pill reveal-up" data-delay="300">
+                <span class="pill-icon">⚡</span>
+                <span>Heldere communicatie — geen technisch jargon</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="section-deco" aria-hidden="true">
+          <span class="deco-word">partnership</span>
+          <span class="deco-word">white-label</span>
+          <span class="deco-word">pixel-perfect</span>
+        </div>
+      </section>
+
+      <!-- ══ SERVICES — HORIZONTAL SCROLL ═══════════════ -->
+      <section id="services" class="section section-horizontal" data-theme="light">
+        <div id="services-pin">
+          <div class="h-label">
+            <span class="eyebrow">Services</span>
+            <span class="h-scroll-hint">Scroll →</span>
+          </div>
+          <div class="h-track" id="h-track">
+
+            <!-- INTRO CARD -->
+            <div class="h-slide h-slide-intro">
+              <h2 class="h-title split-words">
+                25 jaar<br/>bouwen.<br/>Twee<br/>disciplines.
+              </h2>
+              <p class="h-sub">Website ontwikkeling + print productie. Eén partner voor alles.</p>
+            </div>
+
+            <!-- WEB SERVICE -->
+            <div class="h-slide h-slide-web">
+              <div class="h-slide-content">
+                <div class="h-service-num">01</div>
+                <h3 class="h-service-title">Website<br/>Ontwikkeling</h3>
+                <p class="h-service-tag">Pixel perfect</p>
+                <ul class="h-list">
+                  <li>Pixel-perfect build op basis van jouw design (Figma, Adobe, …)</li>
+                  <li>WordPress websites &amp; webshops — snel, veilig, onderhoudbaar</li>
+                  <li>Technische implementatie: performance, SEO-basis, tracking-ready</li>
+                  <li>Jij levert design aan → wij bouwen 1-op-1 na</li>
+                  <li>White-label delivery met heldere communicatie</li>
+                </ul>
+                <a href="#contact" class="btn btn-dark magnetic" data-cursor="Meer">Meer weten</a>
+              </div>
+              <div class="h-slide-visual">
+                <div class="mockup-frame">
+                  <div class="mockup-bar"><span></span><span></span><span></span></div>
+                  <div class="mockup-content">
+                    <div class="mockup-line w70"></div>
+                    <div class="mockup-line w45"></div>
+                    <div class="mockup-block"></div>
+                    <div class="mockup-line w55"></div>
+                    <div class="mockup-line w80"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PRINT SERVICE -->
+            <div class="h-slide h-slide-print">
+              <div class="h-slide-content">
+                <div class="h-service-num">02</div>
+                <h3 class="h-service-title">Print<br/>Productie</h3>
+                <p class="h-service-tag">Van idee tot plaatsing</p>
+                <ul class="h-list">
+                  <li>Drukwerk met kennis van materialen en druktechnieken</li>
+                  <li>Lichtreclames, doeken, vlaggen en meer</li>
+                  <li>Plaatsingen — ook op grote hoogtes</li>
+                  <li>Minder leveranciersstress voor jouw agency</li>
+                  <li>Eén aanspreekpunt tot en met plaatsing</li>
+                </ul>
+                <a href="#contact" class="btn btn-dark magnetic" data-cursor="Meer">Meer weten</a>
+              </div>
+              <div class="h-slide-visual h-slide-visual-print">
+                <div class="print-preview">
+                  <div class="print-sheet">
+                    <div class="print-logo-area"></div>
+                    <div class="print-text-area">
+                      <div class="print-line w60"></div>
+                      <div class="print-line w40"></div>
+                    </div>
+                  </div>
+                  <div class="print-sheet print-sheet-sm">
+                    <div class="print-logo-area"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CTA SLIDE -->
+            <div class="h-slide h-slide-cta">
+              <h2 class="h-cta-title">Klaar om<br/>samen<br/>te werken?</h2>
+              <a href="#contact" class="btn btn-primary btn-xl magnetic" data-cursor="Let's go">
+                Start nu
+              </a>
+            </div>
+
+          </div><!-- /h-track -->
+        </div><!-- /services-pin -->
+      </section>
+
+      <!-- ══ PROCESS (DARK) ══════════════════════════════ -->
+      <section id="process" class="section section-dark" data-theme="dark">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow eyebrow-light reveal-up">Onze aanpak</span>
+            <h2 class="section-title section-title-light split-words reveal-up">
+              Zo werken<br/>we samen.
+            </h2>
+          </div>
+
+          <div class="process-steps">
+            <div class="process-step reveal-up" data-delay="0">
+              <div class="step-num">01</div>
+              <div class="step-body">
+                <h3 class="step-title">Intake</h3>
+                <p class="step-desc">Scope, timing, technische eisen. We nemen gretig alle info op en geven snel feedback over haalbaarheid.</p>
+              </div>
+              <div class="step-line"></div>
+            </div>
+
+            <div class="process-step reveal-up" data-delay="120">
+              <div class="step-num">02</div>
+              <div class="step-body">
+                <h3 class="step-title">Haalbaarheid + voorstel</h3>
+                <p class="step-desc">Duidelijke planning en prijs. Een voorstel op maat, met respect voor jouw budget en deadlines.</p>
+              </div>
+              <div class="step-line"></div>
+            </div>
+
+            <div class="process-step reveal-up" data-delay="240">
+              <div class="step-num">03</div>
+              <div class="step-body">
+                <h3 class="step-title">Build</h3>
+                <p class="step-desc">Snelle iteraties, duidelijke feedbackmomenten. Heldere communicatie die jij kan doorsturen naar jouw klant.</p>
+              </div>
+              <div class="step-line"></div>
+            </div>
+
+            <div class="process-step reveal-up" data-delay="360">
+              <div class="step-num">04</div>
+              <div class="step-body">
+                <h3 class="step-title">Oplevering</h3>
+                <p class="step-desc">QA + livegang + overdracht. We blijven bereikbaar voor vragen, support en technische ondersteuning.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ USPS (LIGHT) ════════════════════════════════ -->
+      <section id="usps" class="section" data-theme="light">
+        <div class="container">
+          <div class="usps-grid">
+            <div class="usps-left">
+              <span class="eyebrow reveal-up">Waarom ons</span>
+              <h2 class="section-title split-words reveal-up">
+                Wat agencies<br/>in ons waarderen.
+              </h2>
+              <p class="reveal-up">
+                We zijn geen freelancer en geen groot bureau. We zijn de perfecte middenweg — een betrouwbaar team dat jouw belangen altijd vooropstelt.
+              </p>
+            </div>
+            <ul class="usps-list" role="list">
+              <li class="usp-item reveal-left">
+                <span class="usp-icon" aria-hidden="true">⚡</span>
+                <div>
+                  <strong>Tijd is essentieel</strong>
+                  <p>We nemen gretig alle informatie over het project snel op.</p>
+                </div>
+              </li>
+              <li class="usp-item reveal-left" data-delay="60">
+                <span class="usp-icon" aria-hidden="true">📅</span>
+                <div>
+                  <strong>Planning &amp; haalbaarheid</strong>
+                  <p>We bekijken jullie planning en geven snel, eerlijk feedback.</p>
+                </div>
+              </li>
+              <li class="usp-item reveal-left" data-delay="120">
+                <span class="usp-icon" aria-hidden="true">💬</span>
+                <div>
+                  <strong>Heldere communicatie</strong>
+                  <p>Communicatie die jij direct naar jouw klant kan doorsturen.</p>
+                </div>
+              </li>
+              <li class="usp-item reveal-left" data-delay="180">
+                <span class="usp-icon" aria-hidden="true">🎯</span>
+                <div>
+                  <strong>Voorstel op maat</strong>
+                  <p>Elk project krijgt een voorstel dat perfect aansluit op jouw situatie.</p>
+                </div>
+              </li>
+              <li class="usp-item reveal-left" data-delay="240">
+                <span class="usp-icon" aria-hidden="true">💰</span>
+                <div>
+                  <strong>Respect voor budget &amp; deadline</strong>
+                  <p>Wij werken binnen het afgesproken kader — altijd.</p>
+                </div>
+              </li>
+              <li class="usp-item reveal-left" data-delay="300">
+                <span class="usp-icon" aria-hidden="true">📡</span>
+                <div>
+                  <strong>Altijd bereikbaar</strong>
+                  <p>Voor vragen, support en technische ondersteuning na livegang.</p>
+                </div>
+              </li>
+              <li class="usp-item reveal-left" data-delay="360">
+                <span class="usp-icon" aria-hidden="true">🤝</span>
+                <div>
+                  <strong>Respect voor jouw klantrelatie</strong>
+                  <p>We plaatsen onszelf nooit op de eerste lijn. Jij behoudt je relatie.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ WAAROM WIZARTS PRO (DARK) ════════════════════ -->
+      <section id="waarom" class="section section-dark" data-theme="dark">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow eyebrow-light reveal-up">Waarom Wizarts Pro</span>
+            <h2 class="section-title section-title-light split-words reveal-up">
+              Je hebt de skills.<br/>Wij doen de rest.
+            </h2>
+            <p class="waarom-sub reveal-up">
+              Je hebt de creatieve skills en de klanten, maar zoek een partner voor de feilloze executie. Met 25 jaar ervaring ontlasten we je van A tot Z.
+            </p>
+          </div>
+
+          <div class="pillars-grid">
+            <div class="pillar reveal-up" data-delay="0">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></svg>
+              </div>
+              <h3>Stille partner</h3>
+              <p>Wij zetten ons niet op de voorgrond. Jij behoudt alle credits, wij leveren het werk.</p>
+            </div>
+            <div class="pillar reveal-up" data-delay="100">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9S3 16.97 3 12 7.03 3 12 3s9 4.03 9 9z"/></svg>
+              </div>
+              <h3>Pixel perfect</h3>
+              <p>Design wordt geen 'interpretatie'. Wij bouwen exact wat jij aanlevert — tot op de pixel.</p>
+            </div>
+            <div class="pillar reveal-up" data-delay="200">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <h3>Heldere communicatie</h3>
+              <p>Geen technisch jargon. Taal die jij direct naar jouw klant kan doorsturen.</p>
+            </div>
+            <div class="pillar reveal-up" data-delay="300">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <h3>Betrouwbare planning</h3>
+              <p>Deadlines die haalbaar zijn en deadlines die we halen. Altijd transparant over de status.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ CONTACT / CTA ═══════════════════════════════ -->
+      <section id="contact" class="section section-contact" data-theme="dark">
+        <div class="contact-grid">
+          <div class="contact-left">
+            <span class="eyebrow eyebrow-light reveal-up">Klaar om te starten</span>
+            <h2 class="section-title section-title-light split-words reveal-up">
+              Klaar om op te<br/>schalen zonder<br/>extra hiring?
+            </h2>
+            <p class="body-light reveal-up">
+              Stuur ons je project — scope + deadline + designlink — en je krijgt snel een duidelijke inschatting. Geen sales praatje, gewoon een eerlijk gesprek.
+            </p>
+            <div class="contact-actions reveal-up">
+              <a href="mailto:stijndepauw@wizarts.be?subject=Wizarts%20Pro%20%E2%80%93%20intake" class="btn btn-green magnetic" data-cursor="📩">
+                Stuur je project
+              </a>
+              <span class="contact-hint">→ stijndepauw@wizarts.be</span>
+            </div>
+
+            <div class="contact-badges reveal-up">
+              <div class="badge">
+                <img src="assets/brands/voka.png" alt="Voka" />
+              </div>
+              <div class="badge">
+                <img src="assets/brands/unizo.png" alt="Unizo" />
+              </div>
+              <div class="badge">
+                <img src="assets/brands/feweb.png" alt="Feweb" />
+              </div>
+              <div class="badge">
+                <img src="assets/brands/flanders-dc.png" alt="Flanders DC" />
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-right">
+            <div class="contact-person">
+              <div class="person-img-wrap reveal-scale">
+                <img
+                  src="assets/images/stijntest-1536x1536.webp"
+                  alt="Stijn De Pauw — Wizarts Pro"
+                  width="480"
+                  height="480"
+                  loading="lazy"
+                />
+              </div>
+              <div class="person-info reveal-up">
+                <strong>Stijn De Pauw</strong>
+                <span>Founder — Wizarts</span>
+                <a href="mailto:stijndepauw@wizarts.be" class="person-mail">
+                  stijndepauw@wizarts.be
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ FOOTER ══════════════════════════════════════ -->
+      <footer id="footer" data-theme="dark">
+        <div class="footer-inner">
+          <div class="footer-left">
+            <img src="assets/svgs/LOGO-1.svg" alt="Wizarts" class="footer-logo" />
+            <p>Antwerpse Stwg 144, bus 101<br/>9080 Lochristi</p>
+          </div>
+          <div class="footer-mid">
+            <span>wizarts.be</span>
+            <span>info@wizarts.be</span>
+            <span>+32 476 70 79 43</span>
+          </div>
+          <div class="footer-right">
+            <a href="https://www.instagram.com/wizarts.be/" aria-label="Instagram" target="_blank" rel="noopener">IG</a>
+            <a href="https://www.linkedin.com/company/wizarts-communicatie/" aria-label="LinkedIn" target="_blank" rel="noopener">LI</a>
+            <a href="https://www.facebook.com/wizarts.be/" aria-label="Facebook" target="_blank" rel="noopener">FB</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Wizarts</span>
+          <span>Privacy Policy</span>
+          <span>Cookie Policy</span>
+        </div>
+      </footer>
+
+    </div><!-- /smooth-content -->
+  </div><!-- /smooth-wrapper -->
+
+  <!-- ══ SCRIPTS ═════════════════════════════════════════ -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollSmoother.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="src/js/loader.js"></script>
+  <script src="src/js/cursor.js"></script>
+  <script src="src/js/main.js"></script>
+
+</body>
+</html>
