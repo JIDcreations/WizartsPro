@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wizarts — Brand Style Guide</title>
+<link rel="stylesheet" href="https://use.typekit.net/ygi5aww.css">
+<style>
+  /* =============================================
+     WIZARTS DESIGN TOKENS
+  ============================================= */
+  :root {
+    /* — Colors — */
+    --zwart:       #000033;
+    --wit:         #FFFEFD;
+    --beige:       #FFFCF8;
+    --groen:       #71FFD0;
+    --roze:        #DFD0F3;
+    --paars:       #6C4CDF;
+    --licht-paars: #AAA7F4;
+    --donker-paars:#302165;
+    --oranje:      #FDAC6C;
+
+    /* — Typography — */
+    --font-primary: 'degular', sans-serif;
+    --font-secondary: 'montserrat', sans-serif;
+
+    /* — Spacing — */
+    --space-xs:  16px;
+    --space-sm:  32px;
+    --space-md:  96px;
+    --space-lg:  110px;
+    --space-xl:  220px;
+
+    /* — Layout — */
+    --max-width:   1200px;
+    --small-width: 800px;
+
+    /* — Shape — */
+    --radius:     40px;
+    --radius-big: 200px;
+    --radius-pill:9999px;
+
+    /* — Transition — */
+    --transition: 0.3s;
+  }
+
+  /* =============================================
+     STYLE GUIDE BASE
+  ============================================= */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-primary);
+    background: var(--beige);
+    color: var(--zwart);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  /* Page cover */
+  .sg-cover {
+    background: var(--donker-paars);
+    color: var(--wit);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 80px;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+  }
+  .sg-cover::before {
+    content: '';
+    position: absolute;
+    right: -120px;
+    top: -120px;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: var(--paars);
+    opacity: 0.4;
+  }
+  .sg-cover::after {
+    content: '';
+    position: absolute;
+    right: 80px;
+    bottom: -80px;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: var(--groen);
+    opacity: 0.15;
+  }
+  .sg-cover-logo {
+    width: 200px;
+    margin-bottom: 60px;
+    position: relative;
+    z-index: 1;
+  }
+  .sg-cover h1 {
+    font-family: var(--font-primary);
+    font-size: 72px;
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--wit);
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .sg-cover h1 span { color: var(--groen); }
+  .sg-cover p {
+    font-size: 20px;
+    color: var(--licht-paars);
+    font-weight: 400;
+    position: relative;
+    z-index: 1;
+    margin-top: 16px;
+  }
+  .sg-cover .meta {
+    position: absolute;
+    bottom: 80px;
+    right: 80px;
+    text-align: right;
+    z-index: 1;
+  }
+  .sg-cover .meta p {
+    font-size: 14px;
+    color: var(--licht-paars);
+    margin: 4px 0;
+  }
+
+  /* Section layout */
+  .sg-section {
+    padding: 80px;
+    border-bottom: 1px solid rgba(0,0,51,0.08);
+  }
+  .sg-section:nth-child(even) {
+    background: var(--wit);
+  }
+  .sg-section-header {
+    margin-bottom: 48px;
+  }
+  .sg-section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--paars);
+    margin-bottom: 8px;
+  }
+  .sg-section-title {
+    font-family: var(--font-primary);
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--zwart);
+    line-height: 1.1;
+  }
+  .sg-section-desc {
+    margin-top: 12px;
+    font-size: 16px;
+    color: rgba(0,0,51,0.55);
+    max-width: 600px;
+  }
+  .sg-divider {
+    width: 48px;
+    height: 3px;
+    background: var(--groen);
+    border-radius: 2px;
+    margin: 16px 0 0;
+  }
+
+  /* =============================================
+     COLORS
+  ============================================= */
+  .color-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+  }
+  .color-card {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,51,0.08);
+  }
+  .color-swatch {
+    height: 120px;
+    width: 100%;
+  }
+  .color-info {
+    background: white;
+    padding: 14px 16px;
+  }
+  .color-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--zwart);
+    margin-bottom: 2px;
+  }
+  .color-var {
+    font-size: 11px;
+    color: rgba(0,0,51,0.5);
+    font-family: 'Courier New', monospace;
+    margin-bottom: 4px;
+  }
+  .color-hex {
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Courier New', monospace;
+    color: var(--zwart);
+  }
+  .color-role {
+    font-size: 11px;
+    color: rgba(0,0,51,0.4);
+    margin-top: 4px;
+  }
+
+  /* =============================================
+     TYPOGRAPHY
+  ============================================= */
+  .type-samples {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .type-sample {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 32px;
+    align-items: start;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(0,0,51,0.07);
+  }
+  .type-sample:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .type-meta {
+    padding-top: 4px;
+  }
+  .type-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--paars);
+    margin-bottom: 8px;
+  }
+  .type-spec {
+    font-size: 12px;
+    color: rgba(0,0,51,0.5);
+    line-height: 1.8;
+    font-family: 'Courier New', monospace;
+  }
+  .type-spec strong {
+    color: var(--zwart);
+    font-family: var(--font-primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .sample-h1 {
+    font-family: var(--font-primary);
+    font-size: 44px;
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--zwart);
+    letter-spacing: 0;
+  }
+  .sample-h1-large {
+    font-family: var(--font-primary);
+    font-size: 70px;
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--zwart);
+    letter-spacing: 0;
+  }
+  .sample-h2 {
+    font-family: var(--font-primary);
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--zwart);
+    letter-spacing: 0;
+  }
+  .sample-h2-large {
+    font-family: var(--font-primary);
+    font-size: 60px;
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--zwart);
+    letter-spacing: 0;
+  }
+  .sample-h3 {
+    font-family: var(--font-primary);
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--zwart);
+    letter-spacing: 0;
+  }
+  .sample-body {
+    font-family: var(--font-primary);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--zwart);
+    letter-spacing: 0;
+  }
+  .sample-body-large {
+    font-family: var(--font-primary);
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--zwart);
+    letter-spacing: 0;
+  }
+  .sample-link {
+    font-family: var(--font-primary);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--zwart);
+    letter-spacing: 0;
+    text-underline-offset: 4px;
+  }
+  .sample-small {
+    font-family: var(--font-primary);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--zwart);
+    letter-spacing: 0;
+  }
+  .sample-button-text {
+    font-family: var(--font-primary);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--zwart);
+    letter-spacing: 0;
+  }
+  .sample-quote {
+    font-family: var(--font-primary);
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--zwart);
+    font-style: normal;
+  }
+
+  .font-showcase {
+    margin-top: 48px;
+    padding: 48px;
+    background: var(--donker-paars);
+    border-radius: 24px;
+    color: var(--wit);
+  }
+  .font-showcase h2 {
+    font-family: var(--font-primary);
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--groen);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .font-showcase p {
+    font-family: var(--font-primary);
+    font-size: 18px;
+    color: var(--licht-paars);
+    margin-bottom: 24px;
+  }
+  .font-alphabet {
+    font-family: var(--font-primary);
+    font-size: 22px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+    margin-top: 16px;
+    word-break: break-all;
+  }
+  .font-weights {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .fw-row {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+  }
+  .fw-label {
+    font-size: 11px;
+    color: var(--licht-paars);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    width: 80px;
+    flex-shrink: 0;
+  }
+  .fw-sample {
+    font-family: var(--font-primary);
+    font-size: 28px;
+    color: var(--wit);
+  }
+
+  /* =============================================
+     BUTTONS
+  ============================================= */
+  .button-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    align-items: flex-start;
+  }
+  .button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .button-group-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(0,0,51,0.4);
+    margin-bottom: 4px;
+  }
+
+  /* Primary button */
+  .btn {
+    font-family: var(--font-primary);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1;
+    padding: 18px 32px;
+    border-radius: var(--radius-pill);
+    border: 2px solid transparent;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: all var(--transition);
+  }
+  .btn-primary {
+    background: var(--paars);
+    border-color: var(--paars);
+    color: var(--wit);
+  }
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--paars);
+  }
+  .btn-secondary {
+    background: var(--groen);
+    border-color: var(--groen);
+    color: var(--zwart);
+  }
+  .btn-outline {
+    background: transparent;
+    border-color: var(--paars);
+    color: var(--paars);
+  }
+  .btn-outline-dark {
+    background: transparent;
+    border-color: var(--zwart);
+    color: var(--zwart);
+  }
+  .btn-lijn {
+    background: none;
+    border: none;
+    border-bottom: 2px solid var(--paars);
+    border-radius: 0;
+    color: var(--zwart);
+    padding: 4px 0;
+    font-size: 16px;
+  }
+  .btn-dark {
+    background: var(--donker-paars);
+    border-color: var(--donker-paars);
+    color: var(--wit);
+  }
+  .btn-oranje {
+    background: var(--oranje);
+    border-color: var(--oranje);
+    color: var(--zwart);
+  }
+  .btn-sm {
+    font-size: 16px;
+    padding: 12px 24px;
+  }
+  .btn-lg {
+    font-size: 22px;
+    padding: 22px 40px;
+  }
+
+  /* =============================================
+     SPACING
+  ============================================= */
+  .spacing-showcase {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .spacing-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .spacing-bar {
+    background: var(--paars);
+    height: 24px;
+    border-radius: 4px;
+    opacity: 0.7;
+  }
+  .spacing-info {
+    font-size: 13px;
+    font-family: 'Courier New', monospace;
+    color: rgba(0,0,51,0.5);
+    min-width: 200px;
+  }
+  .spacing-info strong {
+    color: var(--zwart);
+    font-family: var(--font-primary);
+    font-weight: 700;
+  }
+
+  /* =============================================
+     BORDER RADIUS
+  ============================================= */
+  .radius-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    align-items: flex-end;
+  }
+  .radius-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .radius-box {
+    width: 100px;
+    height: 100px;
+    background: var(--paars);
+    opacity: 0.8;
+  }
+  .radius-label {
+    font-size: 12px;
+    font-family: 'Courier New', monospace;
+    color: rgba(0,0,51,0.5);
+    text-align: center;
+  }
+  .radius-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--zwart);
+    text-align: center;
+  }
+
+  /* =============================================
+     ICONS / LOGOS
+  ============================================= */
+  .logo-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    align-items: flex-end;
+  }
+  .logo-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid rgba(0,0,51,0.08);
+    background: white;
+    min-width: 160px;
+  }
+  .logo-card.dark {
+    background: var(--donker-paars);
+    border-color: transparent;
+  }
+  .logo-card img {
+    max-width: 140px;
+    max-height: 80px;
+    object-fit: contain;
+  }
+  .logo-card-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(0,0,51,0.4);
+  }
+  .logo-card.dark .logo-card-label { color: var(--licht-paars); }
+
+  .client-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+  }
+  .client-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 24px;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid rgba(0,0,51,0.06);
+    height: 72px;
+  }
+  .client-card img {
+    max-height: 40px;
+    max-width: 120px;
+    object-fit: contain;
+    filter: grayscale(100%);
+    opacity: 0.6;
+  }
+
+  /* =============================================
+     COMPONENTS
+  ============================================= */
+  .component-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .component-card {
+    background: white;
+    border-radius: 20px;
+    padding: 32px;
+    border: 1px solid rgba(0,0,51,0.06);
+  }
+  .component-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--paars);
+    margin-bottom: 20px;
+  }
+
+  /* Nav preview */
+  .nav-preview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(0,0,51,0.1);
+    gap: 24px;
+  }
+  .nav-logo { font-weight: 700; font-size: 18px; color: var(--zwart); }
+  .nav-links { display: flex; gap: 24px; }
+  .nav-link {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--zwart);
+    text-decoration: none;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+  }
+  .nav-link.active { border-color: var(--paars); }
+  .nav-cta {
+    font-family: var(--font-primary);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: var(--radius-pill);
+    background: var(--paars);
+    color: white;
+    border: none;
+    cursor: pointer;
+  }
+
+  /* Card preview */
+  .project-card {
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--roze);
+  }
+  .project-card-img {
+    height: 160px;
+    background: linear-gradient(135deg, var(--paars) 0%, var(--licht-paars) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+  }
+  .project-card-body { padding: 20px; }
+  .project-card-body h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--zwart);
+    margin-bottom: 6px;
+  }
+  .project-card-body p {
+    font-size: 14px;
+    color: rgba(0,0,51,0.55);
+  }
+
+  /* Pill tag */
+  .tag {
+    display: inline-flex;
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 600;
+    background: var(--roze);
+    color: var(--paars);
+  }
+  .tag-green { background: var(--groen); color: var(--zwart); }
+  .tag-orange { background: var(--oranje); color: var(--zwart); }
+  .tag-dark { background: var(--donker-paars); color: var(--wit); }
+
+  /* Form elements */
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .form-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--zwart);
+  }
+  .form-input {
+    font-family: var(--font-primary);
+    font-size: 16px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 2px solid rgba(0,0,51,0.12);
+    background: white;
+    color: var(--zwart);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-input:focus { border-color: var(--paars); }
+  .form-input::placeholder { color: rgba(0,0,51,0.3); }
+  .form-submit {
+    font-family: var(--font-primary);
+    font-size: 20px;
+    font-weight: 500;
+    padding: 18px 24px;
+    border-radius: var(--radius-pill);
+    background: var(--paars);
+    color: white;
+    border: 2px solid var(--paars);
+    cursor: pointer;
+    margin-top: 14px;
+    transition: 0.3s;
+  }
+
+  /* FAQ */
+  .faq-item {
+    background: var(--paars);
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 12px;
+    color: white;
+  }
+  .faq-question { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+  .faq-answer { font-size: 16px; opacity: 0.85; }
+
+  /* Social icons */
+  .social-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .social-icon svg { fill: var(--paars); width: 18px; height: 18px; }
+
+  /* =============================================
+     RESPONSIVE BREAKPOINTS
+  ============================================= */
+  .breakpoints-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+  }
+  .breakpoints-table th, .breakpoints-table td {
+    padding: 14px 20px;
+    text-align: left;
+    border-bottom: 1px solid rgba(0,0,51,0.07);
+    font-size: 14px;
+  }
+  .breakpoints-table th {
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--paars);
+    background: rgba(108,76,223,0.05);
+  }
+  .breakpoints-table tr:last-child td { border-bottom: none; }
+  code {
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    background: rgba(0,0,51,0.05);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--paars);
+  }
+
+  /* =============================================
+     DARK SECTION
+  ============================================= */
+  .sg-dark {
+    background: var(--donker-paars) !important;
+  }
+  .sg-dark .sg-section-label { color: var(--groen); }
+  .sg-dark .sg-section-title { color: var(--wit); }
+  .sg-dark .sg-section-desc { color: var(--licht-paars); }
+  .sg-dark .sg-divider { background: var(--groen); }
+
+  /* =============================================
+     GRID UTILITIES
+  ============================================= */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+  .tags-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+  /* =============================================
+     PRINT STYLES
+  ============================================= */
+  @media print {
+    body { background: white; }
+    .sg-cover { min-height: 100vh; }
+    .sg-section { page-break-inside: avoid; }
+  }
+
+  /* =============================================
+     PAGE BREAKS (PDF)
+  ============================================= */
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<!-- ============================== COVER ============================== -->
+<div class="sg-cover">
+  <img src="assets/Group-1.svg" alt="Wizarts logo" class="sg-cover-logo" onerror="this.style.display='none'">
+  <h1>Brand <span>Style</span><br>Guide</h1>
+  <p>Volledige design system documentatie voor wizarts.be</p>
+  <p style="margin-top:8px; font-size:14px;">Gegenereerd op 26 mei 2026</p>
+  <div class="meta">
+    <p>wizarts.be</p>
+    <p>info@wizarts.be</p>
+    <p>Antwerpse Stwg 144, bus 101<br>9080 Lochristi</p>
+  </div>
+</div>
+
+<!-- ============================== COLORS ============================== -->
+<div class="sg-section">
+  <div class="sg-section-header">
+    <div class="sg-section-label">01 — Kleuren</div>
+    <h2 class="sg-section-title">Color Palette</h2>
+    <div class="sg-divider"></div>
+    <p class="sg-section-desc">Alle kleuren zijn gedefinieerd als CSS custom properties in :root. Paars is de primaire actie-kleur, groen de accent-kleur.</p>
+  </div>
+
+  <div class="color-grid">
+    <div class="color-card">
+      <div class="color-swatch" style="background:#6C4CDF;"></div>
+      <div class="color-info">
+        <div class="color-name">Paars</div>
+        <div class="color-var">--paars</div>
+        <div class="color-hex">#6C4CDF</div>
+        <div class="color-role">Primary · CTA · Accent</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#302165;"></div>
+      <div class="color-info">
+        <div class="color-name">Donker Paars</div>
+        <div class="color-var">--donker-paars</div>
+        <div class="color-hex">#302165</div>
+        <div class="color-role">Dark · Footer · Hero bg</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#AAA7F4;"></div>
+      <div class="color-info">
+        <div class="color-name">Licht Paars</div>
+        <div class="color-var">--licht-paars</div>
+        <div class="color-hex">#AAA7F4</div>
+        <div class="color-role">Muted · Hover underline</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#DFD0F3;"></div>
+      <div class="color-info">
+        <div class="color-name">Roze</div>
+        <div class="color-var">--roze</div>
+        <div class="color-hex">#DFD0F3</div>
+        <div class="color-role">Light bg · Mobile nav</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#71FFD0;"></div>
+      <div class="color-info">
+        <div class="color-name">Groen</div>
+        <div class="color-var">--groen</div>
+        <div class="color-hex">#71FFD0</div>
+        <div class="color-role">Accent · Highlight text</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#FDAC6C;"></div>
+      <div class="color-info">
+        <div class="color-name">Oranje</div>
+        <div class="color-var">--oranje</div>
+        <div class="color-hex">#FDAC6C</div>
+        <div class="color-role">Warm accent · Tags</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#000033; border: none;"></div>
+      <div class="color-info">
+        <div class="color-name">Zwart</div>
+        <div class="color-var">--zwart</div>
+        <div class="color-hex">#000033</div>
+        <div class="color-role">Primary text · Dark navy</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#FFFEFD; border: 1px solid #eee;"></div>
+      <div class="color-info">
+        <div class="color-name">Wit</div>
+        <div class="color-var">--wit</div>
+        <div class="color-hex">#FFFEFD</div>
+        <div class="color-role">Off-white · Light text</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#FFFCF8; border: 1px solid #eee;"></div>
+      <div class="color-info">
+        <div class="color-name">Beige</div>
+        <div class="color-var">--beige</div>
+        <div class="color-hex">#FFFCF8</div>
+        <div class="color-role">Warm bg · Mobile menu</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Color usage examples -->
+  <div style="margin-top: 48px;">
+    <div class="sg-section-label" style="margin-bottom:20px;">Kleurgebruik — Contrast paren</div>
+    <div style="display:flex; flex-wrap:wrap; gap:12px;">
+      <div style="display:flex; align-items:center; padding:16px 24px; border-radius:12px; background:#6C4CDF; color:#FFFEFD; font-weight:600; font-size:14px; gap:12px;">
+        <span>Paars</span><span style="opacity:0.6;">op</span><span>Wit — CTA knoppen</span>
+      </div>
+      <div style="display:flex; align-items:center; padding:16px 24px; border-radius:12px; background:#302165; color:#71FFD0; font-weight:600; font-size:14px; gap:12px;">
+        <span style="color:#71FFD0;">Groen</span><span style="opacity:0.6; color:#AAA7F4;">op</span><span>Donker Paars — Hero headings</span>
+      </div>
+      <div style="display:flex; align-items:center; padding:16px 24px; border-radius:12px; background:#DFD0F3; color:#000033; font-weight:600; font-size:14px; gap:12px;">
+        <span>Zwart op Roze — Cards, nav mobile</span>
+      </div>
+      <div style="display:flex; align-items:center; padding:16px 24px; border-radius:12px; background:#FFFCF8; color:#000033; border:1px solid #eee; font-weight:600; font-size:14px; gap:12px;">
+        <span>Zwart op Beige — Body tekst</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== TYPOGRAPHY ============================== -->
+<div class="sg-section page-break">
+  <div class="sg-section-header">
+    <div class="sg-section-label">02 — Typografie</div>
+    <h2 class="sg-section-title">Typography System</h2>
+    <div class="sg-divider"></div>
+    <p class="sg-section-desc">Wizarts gebruikt uitsluitend <strong>Degular</strong> (Adobe Typekit) voor alle tekst — zowel headings als body. Montserrat is beschikbaar als fallback voor specifieke blokken.</p>
+  </div>
+
+  <!-- Font showcase -->
+  <div class="font-showcase">
+    <h2>Degular</h2>
+    <p>Primair lettertype — via Adobe Typekit (use.typekit.net/ygi5aww.css)</p>
+    <div class="font-alphabet">AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz</div>
+    <div class="font-alphabet" style="margin-top:8px;">0123456789 !@#$%^&*()_+-=[]{}|;':",&lt;&gt;?/</div>
+    <div class="font-weights">
+      <div class="fw-row"><span class="fw-label">400 Regular</span><span class="fw-sample" style="font-weight:400;">Wizarts maakt magie voor jouw merk</span></div>
+      <div class="fw-row"><span class="fw-label">500 Medium</span><span class="fw-sample" style="font-weight:500;">Wizarts maakt magie voor jouw merk</span></div>
+      <div class="fw-row"><span class="fw-label">600 SemiBold</span><span class="fw-sample" style="font-weight:600;">Wizarts maakt magie voor jouw merk</span></div>
+      <div class="fw-row"><span class="fw-label">700 Bold</span><span class="fw-sample" style="font-weight:700;">Wizarts maakt magie voor jouw merk</span></div>
+    </div>
+    <div style="margin-top:32px; padding-top:24px; border-top:1px solid rgba(255,255,255,0.1);">
+      <p style="color:var(--licht-paars); font-size:13px; margin-bottom:4px;">CDN import</p>
+      <code style="background:rgba(255,255,255,0.1); color:var(--groen); font-size:13px; padding:8px 12px; border-radius:6px; display:block; font-family:'Courier New',monospace;">&lt;link rel="stylesheet" href="https://use.typekit.net/ygi5aww.css"&gt;</code>
+    </div>
+  </div>
+
+  <!-- Type scale -->
+  <div class="type-samples" style="margin-top:48px;">
+    <div class="type-sample">
+      <div class="type-meta">
+        <div class="type-label">H1 — Large</div>
+        <div class="type-spec">
+          <strong>Size</strong> 70px<br>
+          <strong>Weight</strong> 700 Bold<br>
+          <strong>Line-height</strong> 1.05<br>
+          <strong>Color</strong> --zwart
+        </div>
+      </div>
+      <div class="sample-h1-large">Wij zijn Wizarts</div>
+    </div>
+
+    <div class="type-sample">
+      <div class="type-meta">
+        <div class="type-label">H1 — Default</div>
+        <div class="type-spec">
+          <strong>Size</strong> clamp(32px, 44px, 44px)<br>
+          <strong>Weight</strong> 500 Medium<br>
+          <strong>Line-height</strong> 1.1<br>
+          <strong>Mobile</strong> 32px bold
+        </div>
+      </div>
+      <div class="sample-h1">Jouw merk verdient de beste versie van zichzelf</div>
+    </div>
+
+    <div class="type-sample">
+      <div class="type-meta">
+        <div class="type-label">H2 — Large</div>
+        <div class="type-spec">
+          <strong>Size</strong> 60px<br>
+          <strong>Weight</strong> 700 Bold<br>
+          <strong>Line-height</strong> 1.05<br>
+          <strong>Mobile</strong> 30px bold
+        </div>
+      </div>
+      <div class="sample-h2-large">Onze projecten</div>
+    </div>
+
+    <div class="type-sample">
+      <div class="type-meta">
+        <div class="type-label">H2 — Default</div>
+        <div class="type-spec">
+          <strong>Size</strong> clamp(24px, 32px, 32px)<br>
+          <strong>Weight</strong> 600 SemiBold<br>
+          <strong>Line-height</strong> 1.1<br>
+          <strong>Mobile</strong> 28px bold
+        </div>
+      </div>
+      <div class="sample-h2">Expertise die het verschil maakt</div>
+    </div>
+
+    <div class="type-sample">
+      <div class="type-meta">
+        <div class="type-label">H3 — Default</div>
+        <div class="type-spec">
+          <strong>Size</strong> clamp(18px, 26px, 26px)<br>
+          <strong>Weight</strong> 500 Medium<br>
+          <strong>Line-height</strong> 1.1<br>
+          <strong>Mobile</strong> 22px bold
+        </div>
+      </div>
+      <div class="sample-h3">Webdesign & Branding</div>
+    </div>
+
+    <div class="type-sample">
+      <div class="type-meta">
+        <div class="type-label">Body — Large</div>
+        <div class="type-spec">
+          <strong>Size</strong> clamp(18px, 32px, 32px)<br>
+          <strong>Weight</strong> 400 Regular<br>
+          <strong>Line-height</strong> 1.3
+        </div>
+      </div>
+      <div class="sample-body-large">Wij creëren belevenissen die mensen raken en merken doen groeien.</div>
+    </div>
+
+    <div class="type-sample">
+      <div class="type-meta">
+        <div class="type-label">Body — Default</div>
+        <div class="type-spec">
+          <strong>Size</strong> 18px<br>
+          <strong>Weight</strong> 400 Regular<br>
+          <strong>Line-height</strong> 1.45<br>
+          <strong>Mobile</strong> 16px
+        </div>
+      </div>
+      <div class="sample-body">Van webdesign tot branding, van print tot animatie. Wizarts is jouw creatieve partner voor alles wat je merk nodig heeft om op te vallen en bij te blijven. Wij geloven in de kracht van mooi design dat ook werkt.</div>
+    </div>
+
+    <div class="type-sample">
+      <div class="type-meta">
+        <div class="type-label">Quote / Blockquote</div>
+        <div class="type-spec">
+          <strong>Size</strong> clamp(18px, 26px, 26px)<br>
+          <strong>Weight</strong> 400 Regular<br>
+          <strong>Style</strong> normal (niet italic)<br>
+          <strong>Line-height</strong> 1.3
+        </div>
+      </div>
+      <blockquote><div class="sample-quote">"Wizarts heeft ons merk echt naar een hoger niveau getild. De aandacht voor detail is ongeëvenaard."</div></blockquote>
+    </div>
+
+    <div class="type-sample">
+      <div class="type-meta">
+        <div class="type-label">Links / Anchor</div>
+        <div class="type-spec">
+          <strong>Size</strong> 20px (18px in &lt;p&gt;)<br>
+          <strong>Weight</strong> 500 Medium<br>
+          <strong>Underline-offset</strong> 4px<br>
+          <strong>Color</strong> --zwart
+        </div>
+      </div>
+      <div class="sample-link"><a href="#" style="color:var(--zwart); text-decoration:underline; text-underline-offset:4px; font-family:var(--font-primary); font-size:20px; font-weight:500;">Lees meer over onze expertise →</a></div>
+    </div>
+
+    <div class="type-sample">
+      <div class="type-meta">
+        <div class="type-label">Small / Caption</div>
+        <div class="type-spec">
+          <strong>Size</strong> 14px<br>
+          <strong>Weight</strong> 400 Regular<br>
+          <strong>Line-height</strong> 1.45<br>
+          <strong>Use</strong> Footer, sub-labels
+        </div>
+      </div>
+      <div class="sample-small">© 2026 Wizarts — Privacy Policy · Cookie Policy · Verkoopsvoorwaarden</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== BUTTONS ============================== -->
+<div class="sg-section" style="background:var(--wit);">
+  <div class="sg-section-header">
+    <div class="sg-section-label">03 — Knoppen</div>
+    <h2 class="sg-section-title">Button System</h2>
+    <div class="sg-divider"></div>
+    <p class="sg-section-desc">Knoppen zijn altijd pill-shaped (border-radius: 9999px). Hover state: achtergrond transparant, border + tekst nemen knoopkleur over.</p>
+  </div>
+
+  <div class="button-grid">
+    <div class="button-group">
+      <div class="button-group-label">Primary</div>
+      <a href="#" class="btn btn-primary">Boek je gesprek</a>
+      <a href="#" class="btn btn-primary btn-sm">Klein — 16px</a>
+      <a href="#" class="btn btn-primary btn-lg">Groot — 22px</a>
+    </div>
+    <div class="button-group">
+      <div class="button-group-label">Secondary / Groen</div>
+      <a href="#" class="btn btn-secondary">Onze projecten</a>
+    </div>
+    <div class="button-group">
+      <div class="button-group-label">Outline / Lijn</div>
+      <a href="#" class="btn btn-outline">Meer weten</a>
+      <a href="#" class="btn btn-outline-dark">Contact opnemen</a>
+    </div>
+    <div class="button-group">
+      <div class="button-group-label">Underline (is-style-lijn)</div>
+      <a href="#" class="btn btn-lijn">Lees verder</a>
+    </div>
+    <div class="button-group">
+      <div class="button-group-label">Dark / Oranje varianten</div>
+      <a href="#" class="btn btn-dark">Donker paars</a>
+      <a href="#" class="btn btn-oranje">Oranje accent</a>
+    </div>
+  </div>
+
+  <div style="margin-top:40px; padding:32px; background:var(--donker-paars); border-radius:20px;">
+    <div style="color:var(--licht-paars); font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:16px;">Knoppen op donkere achtergrond</div>
+    <div style="display:flex; flex-wrap:wrap; gap:16px;">
+      <a href="#" class="btn btn-secondary">Onze aanpak</a>
+      <a href="#" class="btn" style="background:transparent; border:2px solid var(--wit); color:var(--wit);">Meer info</a>
+      <a href="#" class="btn btn-lijn" style="color:var(--wit); border-color:var(--groen);">Ontdek meer</a>
+    </div>
+  </div>
+
+  <div style="margin-top:32px; background: rgba(0,0,51,0.04); border-radius:16px; padding:24px;">
+    <div class="sg-section-label" style="margin-bottom:16px;">Button anatomie</div>
+    <table class="breakpoints-table">
+      <thead><tr><th>Property</th><th>Value</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Font size</td><td><code>20px</code></td><td>Klein: 16px | Groot: 22px</td></tr>
+        <tr><td>Font weight</td><td><code>500</code> Medium</td><td>—</td></tr>
+        <tr><td>Padding</td><td><code>18px 24px</code></td><td>calc(.667em + 2px) calc(1.333em + 2px)</td></tr>
+        <tr><td>Border radius</td><td><code>9999px</code> (pill)</td><td>Volledig rond</td></tr>
+        <tr><td>Border</td><td><code>2px solid</code></td><td>Altijd border voor consistente hover</td></tr>
+        <tr><td>Transition</td><td><code>0.3s</code></td><td>Hover animatie</td></tr>
+        <tr><td>Line height</td><td><code>1</code></td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ============================== SPACING ============================== -->
+<div class="sg-section page-break">
+  <div class="sg-section-header">
+    <div class="sg-section-label">04 — Spacing</div>
+    <h2 class="sg-section-title">Spacing System</h2>
+    <div class="sg-divider"></div>
+    <p class="sg-section-desc">Alle spacing is gebaseerd op een schaal van 4 waarden. Bij 1350px viewport worden medium en big gereduceerd.</p>
+  </div>
+
+  <div class="spacing-showcase">
+    <div class="spacing-row">
+      <div style="min-width:180px; font-size:13px; font-family:'Courier New',monospace;">
+        <strong style="font-family:var(--font-primary); font-weight:700;">--spacing-small</strong><br>
+        <span style="color:rgba(0,0,51,0.5);">32px</span>
+      </div>
+      <div class="spacing-bar" style="width:32px;"></div>
+      <div style="font-size:13px; color:rgba(0,0,51,0.5);">Padding in blokken, gaps, li margin</div>
+    </div>
+    <div class="spacing-row">
+      <div style="min-width:180px; font-size:13px; font-family:'Courier New',monospace;">
+        <strong style="font-family:var(--font-primary); font-weight:700;">--spacing-gap</strong><br>
+        <span style="color:rgba(0,0,51,0.5);">96px (→ 64px)</span>
+      </div>
+      <div class="spacing-bar" style="width:96px;"></div>
+      <div style="font-size:13px; color:rgba(0,0,51,0.5);">Gap tussen kolommen (niet altijd gebruikt)</div>
+    </div>
+    <div class="spacing-row">
+      <div style="min-width:180px; font-size:13px; font-family:'Courier New',monospace;">
+        <strong style="font-family:var(--font-primary); font-weight:700;">--spacing-medium</strong><br>
+        <span style="color:rgba(0,0,51,0.5);">110px (→ 64px)</span>
+      </div>
+      <div class="spacing-bar" style="width:110px;"></div>
+      <div style="font-size:13px; color:rgba(0,0,51,0.5);">Secties, footer padding, cover inner</div>
+    </div>
+    <div class="spacing-row">
+      <div style="min-width:180px; font-size:13px; font-family:'Courier New',monospace;">
+        <strong style="font-family:var(--font-primary); font-weight:700;">--spacing-big</strong><br>
+        <span style="color:rgba(0,0,51,0.5);">220px (→ 124px)</span>
+      </div>
+      <div class="spacing-bar" style="width:220px;"></div>
+      <div style="font-size:13px; color:rgba(0,0,51,0.5);">padding-top/bottom van secties (÷ 2)</div>
+    </div>
+  </div>
+
+  <div style="margin-top:40px; padding:24px; background:rgba(0,0,51,0.04); border-radius:16px;">
+    <table class="breakpoints-table">
+      <thead><tr><th>Variable</th><th>Desktop</th><th>≤ 1350px</th></tr></thead>
+      <tbody>
+        <tr><td><code>--spacing-small</code></td><td>32px</td><td>32px (unchanged)</td></tr>
+        <tr><td><code>--spacing-gap</code></td><td>96px</td><td>64px</td></tr>
+        <tr><td><code>--spacing-medium</code></td><td>110px</td><td>64px</td></tr>
+        <tr><td><code>--spacing-big</code></td><td>220px</td><td>124px</td></tr>
+        <tr><td><code>--padding-top/bottom</code></td><td>110px</td><td>62px</td></tr>
+        <tr><td><code>--max-width</code></td><td>1200px</td><td>fluid</td></tr>
+        <tr><td><code>--small-width</code></td><td>800px</td><td>fluid</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ============================== BORDER RADIUS ============================== -->
+<div class="sg-section" style="background:var(--wit);">
+  <div class="sg-section-header">
+    <div class="sg-section-label">05 — Vormen</div>
+    <h2 class="sg-section-title">Border Radius & Shapes</h2>
+    <div class="sg-divider"></div>
+  </div>
+
+  <div class="radius-grid">
+    <div class="radius-card">
+      <div class="radius-box" style="border-radius:0;"></div>
+      <div class="radius-name">0px</div>
+      <div class="radius-label">Geen afronding<br>Full-bleed images</div>
+    </div>
+    <div class="radius-card">
+      <div class="radius-box" style="border-radius:6px;"></div>
+      <div class="radius-name">6px</div>
+      <div class="radius-label">FAQ items</div>
+    </div>
+    <div class="radius-card">
+      <div class="radius-box" style="border-radius:12px;"></div>
+      <div class="radius-name">12px</div>
+      <div class="radius-label">Sub-menu dropdown</div>
+    </div>
+    <div class="radius-card">
+      <div class="radius-box" style="border-radius:16px;"></div>
+      <div class="radius-name">16px</div>
+      <div class="radius-label">Cards, small blocks</div>
+    </div>
+    <div class="radius-card">
+      <div class="radius-box" style="border-radius:40px;"></div>
+      <div class="radius-name" style="color:var(--paars);">40px</div>
+      <div class="radius-label" style="color:var(--paars); font-weight:700;">--border-radius<br>Primair gebruik</div>
+    </div>
+    <div class="radius-card">
+      <div class="radius-box" style="border-radius:9999px; height:60px; width:160px;"></div>
+      <div class="radius-name">9999px</div>
+      <div class="radius-label">Buttons · Pills</div>
+    </div>
+    <div class="radius-card">
+      <div class="radius-box" style="border-radius:9999px; height:100px; width:100px;"></div>
+      <div class="radius-name" style="color:var(--paars);">200px</div>
+      <div class="radius-label" style="color:var(--paars); font-weight:700;">--border-radius-big<br>Footer hoek</div>
+    </div>
+    <div class="radius-card">
+      <div class="radius-box" style="border-radius:9999px; height:100px;"></div>
+      <div class="radius-name">50% / Circle</div>
+      <div class="radius-label">Social icons<br>Avatar images</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== RESPONSIVE ============================== -->
+<div class="sg-section">
+  <div class="sg-section-header">
+    <div class="sg-section-label">06 — Responsive</div>
+    <h2 class="sg-section-title">Breakpoints & Grid</h2>
+    <div class="sg-divider"></div>
+    <p class="sg-section-desc">Wizarts gebruikt een 3-kolom grid (max 1200px) dat progressief terugvalt naar 2 en 1 kolom.</p>
+  </div>
+
+  <table class="breakpoints-table">
+    <thead>
+      <tr><th>Breakpoint</th><th>Max-width</th><th>Gedrag</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Desktop XL</strong></td>
+        <td><code>≥ 1800px</code></td>
+        <td>Geen aanpassingen (max-width 1200px centreert content)</td>
+      </tr>
+      <tr>
+        <td><strong>Desktop</strong></td>
+        <td><code>≥ 1351px</code></td>
+        <td>3 kolommen, volledige spacing, max-width 1200px</td>
+      </tr>
+      <tr>
+        <td><strong>Tablet</strong></td>
+        <td><code>≤ 1350px</code></td>
+        <td>2 kolommen, spacing gereduceerd, padding via --spacing-small</td>
+      </tr>
+      <tr>
+        <td><strong>Mobile L</strong></td>
+        <td><code>≤ 900px</code></td>
+        <td>1 kolom, hamburger nav, kleinere typografie, flex → column</td>
+      </tr>
+      <tr>
+        <td><strong>Mobile S</strong></td>
+        <td><code>≤ 600px</code></td>
+        <td>Post grid → 1 col, raster → 1 col, footer → 1 col</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top:40px;">
+    <div class="sg-section-label" style="margin-bottom:16px;">Grid systeem — Project templates</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:16px;">
+      <div style="background:var(--roze); border-radius:8px; height:80px; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; color:var(--paars);">1/3</div>
+      <div style="background:var(--roze); border-radius:8px; height:80px; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; color:var(--paars);">1/3</div>
+      <div style="background:var(--roze); border-radius:8px; height:80px; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; color:var(--paars);">1/3</div>
+      <div style="background:var(--paars); border-radius:8px; height:80px; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; color:white; grid-column:span 2;">Double (span 2) — featured project</div>
+      <div style="background:var(--roze); border-radius:8px; height:80px; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; color:var(--paars);">1/3</div>
+    </div>
+    <p style="font-size:13px; color:rgba(0,0,51,0.5);">Grid: <code>grid-template-columns: 1fr 1fr 1fr</code> · Gap: <code>--spacing-small (32px)</code> · Featured projects: <code>grid-column: span 2</code></p>
+  </div>
+</div>
+
+<!-- ============================== COMPONENTS ============================== -->
+<div class="sg-section page-break" style="background:var(--wit);">
+  <div class="sg-section-header">
+    <div class="sg-section-label">07 — Componenten</div>
+    <h2 class="sg-section-title">UI Components</h2>
+    <div class="sg-divider"></div>
+  </div>
+
+  <div class="component-grid">
+
+    <!-- Navigation preview -->
+    <div class="component-card" style="grid-column: span 2;">
+      <div class="component-label">Header Navigatie</div>
+      <div class="nav-preview">
+        <div class="nav-logo">Wizarts</div>
+        <div class="nav-links">
+          <a href="#" class="nav-link active">Home</a>
+          <a href="#" class="nav-link">Projecten</a>
+          <a href="#" class="nav-link">Expertise ▾</a>
+          <a href="#" class="nav-link">Over ons</a>
+        </div>
+        <button class="nav-cta">Boek je gesprek</button>
+      </div>
+      <p style="font-size:12px; color:rgba(0,0,51,0.4); margin-top:12px;">Achtergrond: <code>#ffffff94</code> (transparant wit). Sub-menu: <code>--roze</code> background, border-radius 12px. Mobile nav: hamburger op ≤ 900px.</p>
+    </div>
+
+    <!-- FAQ component -->
+    <div class="component-card">
+      <div class="component-label">FAQ Blok</div>
+      <div class="faq-item">
+        <div class="faq-question">Wat kost een website bij Wizarts?</div>
+        <div class="faq-answer">De prijs hangt af van de complexiteit en omvang van het project. Neem contact op voor een vrijblijvende offerte.</div>
+      </div>
+      <div class="faq-item" style="opacity:0.5;">
+        <div class="faq-question">Hoe lang duurt een project?</div>
+      </div>
+      <p style="font-size:12px; color:rgba(0,0,51,0.4); margin-top:12px;">Achtergrond: <code>#6C52D7</code> (!important). Border-radius: 6px. Tekst: wit, 18px voor vragen, 16px voor antwoorden.</p>
+    </div>
+
+    <!-- Tags / Pills -->
+    <div class="component-card">
+      <div class="component-label">Tags & Pills</div>
+      <div class="tags-row">
+        <span class="tag">Webdesign</span>
+        <span class="tag">Branding</span>
+        <span class="tag tag-green">Nieuw</span>
+        <span class="tag tag-orange">Print</span>
+        <span class="tag tag-dark">Marketing</span>
+      </div>
+      <p style="font-size:12px; color:rgba(0,0,51,0.4); margin-top:16px;">Font: 13px, weight 600. Padding: 6px 14px. Border-radius: 99px.</p>
+    </div>
+
+    <!-- Social icons -->
+    <div class="component-card">
+      <div class="component-label">Social Icons</div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <!-- Facebook -->
+        <div class="social-icon">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </div>
+        <!-- Instagram -->
+        <div class="social-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </div>
+        <!-- LinkedIn -->
+        <div class="social-icon">
+          <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </div>
+        <div style="font-size:12px; color:rgba(0,0,51,0.4);">
+          Wit cirkel (40×40px, 50% radius)<br>
+          SVG fill: <code>#6C4CDF</code> (--paars)
+        </div>
+      </div>
+    </div>
+
+    <!-- Form elements -->
+    <div class="component-card" style="grid-column: span 2;">
+      <div class="component-label">Formulier Elementen</div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+        <div>
+          <div class="form-group">
+            <label class="form-label">Naam</label>
+            <input type="text" class="form-input" placeholder="Jouw naam" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">E-mail</label>
+            <input type="email" class="form-input" placeholder="info@bedrijf.be" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Bericht</label>
+            <textarea class="form-input" rows="3" placeholder="Vertel ons over jouw project..."></textarea>
+          </div>
+        </div>
+        <div style="padding:16px; background:var(--roze); border-radius:16px; display:flex; flex-direction:column; justify-content:center;">
+          <p style="font-size:14px; color:rgba(0,0,51,0.55); margin-bottom:12px;">Submit button gaat naar Gravity Forms</p>
+          <button class="form-submit">Verstuur bericht</button>
+          <p style="font-size:11px; color:rgba(0,0,51,0.4); margin-top:8px;">Font: 20px · Padding: 18px 24px<br>Border: 2px solid --paars · Radius: pill</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================== LOGOS & ICONS ============================== -->
+<div class="sg-section">
+  <div class="sg-section-header">
+    <div class="sg-section-label">08 — Logo's & Iconen</div>
+    <h2 class="sg-section-title">Logo Varianten & Brand Icons</h2>
+    <div class="sg-divider"></div>
+  </div>
+
+  <div class="logo-grid" style="margin-bottom:48px;">
+    <div class="logo-card">
+      <img src="assets/Group-1.svg" alt="Wizarts logo" />
+      <div class="logo-card-label">Logo — Lichte achtergrond</div>
+    </div>
+    <div class="logo-card dark">
+      <img src="assets/Group-1.svg" alt="Wizarts logo" style="filter:brightness(0) invert(1);" />
+      <div class="logo-card-label">Logo — Donkere achtergrond</div>
+    </div>
+    <div class="logo-card">
+      <img src="assets/icon_wizarts_words.svg" alt="Wizarts icon" />
+      <div class="logo-card-label">Woordmerk</div>
+    </div>
+    <div class="logo-card">
+      <img src="assets/Middel-2.svg" alt="Wizarts mark" />
+      <div class="logo-card-label">Brand mark / Totem</div>
+    </div>
+    <div class="logo-card">
+      <img src="assets/tovenaar.svg" alt="Wizard icon" />
+      <div class="logo-card-label">Tovenaar icoon</div>
+    </div>
+    <div class="logo-card">
+      <img src="assets/watermerk-wizarts.svg" alt="Watermark" />
+      <div class="logo-card-label">Watermerk</div>
+    </div>
+    <div class="logo-card">
+      <img src="assets/Wij-zijn-Wizarts-4.svg" alt="Wij zijn Wizarts" />
+      <div class="logo-card-label">Decoratief tekst-SVG</div>
+    </div>
+    <div class="logo-card">
+      <img src="assets/cropped-favicon-wizarts-192x192.png" alt="Favicon" style="max-width:80px; max-height:80px;" />
+      <div class="logo-card-label">Favicon (192×192)</div>
+    </div>
+  </div>
+
+  <div class="sg-section-label" style="margin-bottom:20px;">Klant-logo's (partners)</div>
+  <div class="client-grid">
+    <div class="client-card"><img src="assets/certis.svg" alt="Certis" /></div>
+    <div class="client-card"><img src="assets/pro-honda.svg" alt="Pro Honda" /></div>
+    <div class="client-card"><img src="assets/weemaes.svg" alt="Weemaes" /></div>
+    <div class="client-card"><img src="assets/Next-UPS-15.svg" alt="Next UPS" /></div>
+    <div class="client-card"><img src="assets/ostron.svg" alt="Ostron" /></div>
+    <div class="client-card"><img src="assets/juntas.svg" alt="Juntas" /></div>
+    <div class="client-card"><img src="assets/renault.svg" alt="Renault" /></div>
+    <div class="client-card"><img src="assets/dressr.svg" alt="Dressr" /></div>
+    <div class="client-card"><img src="assets/voka.png" alt="Voka" /></div>
+    <div class="client-card"><img src="assets/unizo.png" alt="Unizo" /></div>
+    <div class="client-card"><img src="assets/flanders-dc.png" alt="Flanders DC" /></div>
+    <div class="client-card"><img src="assets/feweb.png" alt="Feweb" /></div>
+  </div>
+</div>
+
+<!-- ============================== DESIGN TOKENS REFERENCE ============================== -->
+<div class="sg-section page-break" style="background: var(--donker-paars);" class="sg-dark">
+  <div class="sg-section-header">
+    <div class="sg-section-label" style="color:var(--groen);">09 — Design Tokens</div>
+    <h2 class="sg-section-title" style="color:var(--wit);">CSS Custom Properties — Volledige Referentie</h2>
+    <div class="sg-divider" style="background:var(--groen);"></div>
+    <p class="sg-section-desc" style="color:var(--licht-paars);">Kopieer dit naar :root { } in jouw stylesheet. Alle waarden komen rechtstreeks uit de Wizarts-thema CSS.</p>
+  </div>
+
+  <div style="background:rgba(0,0,0,0.3); border-radius:16px; padding:32px; font-family:'Courier New',monospace; font-size:13px; line-height:2; color:var(--licht-paars); overflow-x:auto;">
+    <span style="color:#71FFD0;">:root</span> {<br>
+    &nbsp;&nbsp;<span style="color:rgba(255,255,255,0.3);">/* — Kleuren — */</span><br>
+    &nbsp;&nbsp;<span style="color:#AAA7F4;">--zwart</span>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#71FFD0;">#000033</span>;<span style="color:rgba(255,255,255,0.25);"> /* Primaire tekst, dark navy */</span><br>
+    &nbsp;&nbsp;<span style="color:#AAA7F4;">--wit</span>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#71FFD0;">#FFFEFD</span>;<span style="color:rgba(255,255,255,0.25);"> /* Off-white */</span><br>
+    &nbsp;&nbsp;<span style="color:#AAA7F4;">--beige</span>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#71FFD0;">#FFFCF8</span>;<span style="color:rgba(255,255,255,0.25);"> /* Warme achtergrond */</span><br>
+    &nbsp;&nbsp;<span style="color:#AAA7F4;">--groen</span>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#71FFD0;">#71FFD0</span>;<span style="color:rgba(255,255,255,0.25);"> /* Accent, highlight */</span><br>
+    &nbsp;&nbsp;<span style="color:#AAA7F4;">--roze</span>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#71FFD0;">#DFD0F3</span>;<span style="color:rgba(255,255,255,0.25);"> /* Lichte achtergrond, sub-menu */</span><br>
+    &nbsp;&nbsp;<span style="color:#AAA7F4;">--paars</span>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#71FFD0;">#6C4CDF</span>;<span style="color:rgba(255,255,255,0.25);"> /* Primair, CTA */</span><br>
+    &nbsp;&nbsp;<span style="color:#AAA7F4;">--licht-paars</span>:<span style="color:#71FFD0;">#AAA7F4</span>;<span style="color:rgba(255,255,255,0.25);"> /* Muted purple, hover */</span><br>
+    &nbsp;&nbsp;<span style="color:#AAA7F4;">--donker-paars</span>:<span style="color:#71FFD0;">#302165</span>;<span style="color:rgba(255,255,255,0.25);">/* Footer, hero bg */</span><br>
+    &nbsp;&nbsp;<span style="color:#AAA7F4;">--oranje</span>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#71FFD0;">#FDAC6C</span>;<span style="color:rgba(255,255,255,0.25);"> /* Warm accent */</span><br>
+    <br>
+    &nbsp;&nbsp;<span style="color:rgba(255,255,255,0.3);">/* — Spacing — */</span><br>
+    &nbsp;&nbsp;<span style="color:#AAA7F4;">--spacing-small</span>:&nbsp;<span style="color:#71FFD0;">32px</span>;<br>
+    &nbsp;&nbsp;<span style="color:#AAA7F4;">--spacing-gap</span>:&nbsp;&nbsp;&nbsp;<span style="color:#71FFD0;">96px</span>;<br>
+    &nbsp;&nbsp;<span style="color:#AAA7F4;">--spacing-medium</span>:<span style="color:#71FFD0;">110px</span>;<br>
+    &nbsp;&nbsp;<span style="color:#AAA7F4;">--spacing-big</span>:&nbsp;&nbsp;&nbsp;<span style="color:#71FFD0;">220px</span>;<br>
+    &nbsp;&nbsp;<span style="color:#AAA7F4;">--padding-top</span>:&nbsp;&nbsp;&nbsp;<span style="color:#71FFD0;">calc(var(--spacing-big) / 2)</span>;<br>
+    &nbsp;&nbsp;<span style="color:#AAA7F4;">--padding-bottom</span>:<span style="color:#71FFD0;">calc(var(--spacing-big) / 2)</span>;<br>
+    <br>
+    &nbsp;&nbsp;<span style="color:rgba(255,255,255,0.3);">/* — Layout — */</span><br>
+    &nbsp;&nbsp;<span style="color:#AAA7F4;">--max-width</span>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#71FFD0;">1200px</span>;<br>
+    &nbsp;&nbsp;<span style="color:#AAA7F4;">--small-width</span>:&nbsp;&nbsp;&nbsp;<span style="color:#71FFD0;">800px</span>;<br>
+    <br>
+    &nbsp;&nbsp;<span style="color:rgba(255,255,255,0.3);">/* — Typografie — */</span><br>
+    &nbsp;&nbsp;<span style="color:#AAA7F4;">--font-text</span>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#71FFD0;">'degular', sans-serif</span>;<br>
+    &nbsp;&nbsp;<span style="color:#AAA7F4;">--font-header</span>:&nbsp;&nbsp;&nbsp;<span style="color:#71FFD0;">'degular', sans-serif</span>;<br>
+    <br>
+    &nbsp;&nbsp;<span style="color:rgba(255,255,255,0.3);">/* — Vormgeving — */</span><br>
+    &nbsp;&nbsp;<span style="color:#AAA7F4;">--border-radius</span>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#71FFD0;">40px</span>;<br>
+    &nbsp;&nbsp;<span style="color:#AAA7F4;">--border-radius-big</span>:&nbsp;<span style="color:#71FFD0;">200px</span>;<br>
+    &nbsp;&nbsp;<span style="color:#AAA7F4;">--transition</span>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#71FFD0;">.3s</span>;<br>
+    }
+  </div>
+</div>
+
+<!-- ============================== ANIMATIONS ============================== -->
+<div class="sg-section">
+  <div class="sg-section-header">
+    <div class="sg-section-label">10 — Animaties</div>
+    <h2 class="sg-section-title">Motion & Transitions</h2>
+    <div class="sg-divider"></div>
+  </div>
+
+  <table class="breakpoints-table">
+    <thead><tr><th>Element</th><th>Property</th><th>Waarde</th><th>Effect</th></tr></thead>
+    <tbody>
+      <tr><td>Alle hover-effecten</td><td><code>transition</code></td><td><code>0.3s</code></td><td>Universele --transition variabele</td></tr>
+      <tr><td>Nav underline (a::before)</td><td><code>width</code></td><td><code>0 → 100%</code></td><td>Slide-in onderlijn bij hover</td></tr>
+      <tr><td>Footer brand mark</td><td><code>opacity</code></td><td><code>0.25 → 1</code></td><td>Fade in bij hover op footer</td></tr>
+      <tr><td>Button hover</td><td><code>background</code></td><td><code>filled → transparent</code></td><td>Border blijft, bg verdwijnt</td></tr>
+      <tr><td>Lijn-button (::before)</td><td><code>width</code></td><td><code>0 → 100%</code></td><td>Animated underline</td></tr>
+      <tr><td>Mobile nav</td><td><code>clip-path</code></td><td>polygon → open</td><td>3s reveal animatie</td></tr>
+      <tr><td>Lightbox overlay</td><td><code>opacity</code></td><td><code>0 → 1</code></td><td>0.25s / 0.35s fade</td></tr>
+      <tr><td>Lightbox zoom</td><td><code>transform</code></td><td>scale + translate</td><td>0.4s zoom-in vanuit thumbnail</td></tr>
+      <tr><td>Smooth scroll</td><td><code>scroll-behavior</code></td><td><code>smooth</code></td><td>op html element</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ============================== TECH STACK ============================== -->
+<div class="sg-section page-break" style="background:var(--wit);">
+  <div class="sg-section-header">
+    <div class="sg-section-label">11 — Technische Stack</div>
+    <h2 class="sg-section-title">Tech Stack & Assets</h2>
+    <div class="sg-divider"></div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="sg-section-label" style="margin-bottom:16px;">Platform</div>
+      <table class="breakpoints-table">
+        <tbody>
+          <tr><td><strong>CMS</strong></td><td>WordPress 6.9.4</td></tr>
+          <tr><td><strong>Theme</strong></td><td>Custom theme "Wizarts"</td></tr>
+          <tr><td><strong>Page builder</strong></td><td>WordPress Block Editor (Gutenberg)</td></tr>
+          <tr><td><strong>Spectra Pro</strong></td><td>Block plugin v1.2.10</td></tr>
+          <tr><td><strong>Forms</strong></td><td>Gravity Forms v2.10.1</td></tr>
+          <tr><td><strong>GDPR</strong></td><td>Complianz GDPR</td></tr>
+          <tr><td><strong>Analytics</strong></td><td>Google Analytics (G-6K6E6R63HS)</td></tr>
+          <tr><td><strong>Google Ads</strong></td><td>AW-17683224072</td></tr>
+          <tr><td><strong>Lead tracking</strong></td><td>Leadinfo (LI-6038E8B5AE8B9)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="sg-section-label" style="margin-bottom:16px;">Assets & Fonts</div>
+      <table class="breakpoints-table">
+        <tbody>
+          <tr><td><strong>Font CDN</strong></td><td>Adobe Typekit (use.typekit.net)</td></tr>
+          <tr><td><strong>Kit ID</strong></td><td><code>ygi5aww</code></td></tr>
+          <tr><td><strong>Primair lettertype</strong></td><td>Degular (400, 500, 600, 700)</td></tr>
+          <tr><td><strong>Secundair</strong></td><td>Montserrat (600 only)</td></tr>
+          <tr><td><strong>JS — Lightbox</strong></td><td>lightbox.js (custom)</td></tr>
+          <tr><td><strong>JS — Slider</strong></td><td>case-slider.js (custom)</td></tr>
+          <tr><td><strong>JS — Nav</strong></td><td>navigation.js (custom)</td></tr>
+          <tr><td><strong>jQuery</strong></td><td>v3.7.1</td></tr>
+          <tr><td><strong>Icons</strong></td><td>Custom SVG (geen icon library)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div style="margin-top:40px;">
+    <div class="sg-section-label" style="margin-bottom:16px;">CSS Bestanden (thema)</div>
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <div style="display:flex; gap:12px; padding:12px 16px; background:rgba(0,0,51,0.03); border-radius:8px; font-family:'Courier New',monospace; font-size:13px; align-items:center;">
+        <span style="color:var(--paars); font-weight:700;">structural.css</span>
+        <span style="color:rgba(0,0,51,0.4);">— Core CSS custom properties, typography, layout, colors, buttons, grid, responsive</span>
+      </div>
+      <div style="display:flex; gap:12px; padding:12px 16px; background:rgba(0,0,51,0.03); border-radius:8px; font-family:'Courier New',monospace; font-size:13px; align-items:center;">
+        <span style="color:var(--paars); font-weight:700;">custom.css</span>
+        <span style="color:rgba(0,0,51,0.4);">— Experimentele/project-specifieke stijlen, FAQ, magic hover effects</span>
+      </div>
+      <div style="display:flex; gap:12px; padding:12px 16px; background:rgba(0,0,51,0.03); border-radius:8px; font-family:'Courier New',monospace; font-size:13px; align-items:center;">
+        <span style="color:var(--paars); font-weight:700;">header-footer.css</span>
+        <span style="color:rgba(0,0,51,0.4);">— Header, footer, navigatie, social links, breadcrumbs, sub-menu</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:40px;">
+    <div class="sg-section-label" style="margin-bottom:16px;">Navigatiestructuur</div>
+    <div style="display:grid; grid-template-columns: repeat(3,1fr); gap:16px; font-size:13px;">
+      <div style="background:rgba(0,0,51,0.03); border-radius:12px; padding:16px;">
+        <div style="font-weight:700; margin-bottom:8px; color:var(--paars);">Expertise</div>
+        <ul style="list-style:none; color:rgba(0,0,51,0.6); line-height:2;">
+          <li>→ Webdesign</li>
+          <li>&nbsp;&nbsp;→ E-commerce</li>
+          <li>→ Print</li>
+          <li>&nbsp;&nbsp;→ Grootformaat</li>
+          <li>&nbsp;&nbsp;→ Belettering & wrapping</li>
+        </ul>
+      </div>
+      <div style="background:rgba(0,0,51,0.03); border-radius:12px; padding:16px;">
+        <div style="font-weight:700; margin-bottom:8px; color:var(--paars);">Branding</div>
+        <ul style="list-style:none; color:rgba(0,0,51,0.6); line-height:2;">
+          <li>→ Grafische vormgeving</li>
+          <li>→ Animatie & video</li>
+          <li>→ Fotografie</li>
+          <li>→ Copywriting</li>
+          <li>→ Illustraties</li>
+        </ul>
+      </div>
+      <div style="background:rgba(0,0,51,0.03); border-radius:12px; padding:16px;">
+        <div style="font-weight:700; margin-bottom:8px; color:var(--paars);">Marketing</div>
+        <ul style="list-style:none; color:rgba(0,0,51,0.6); line-height:2;">
+          <li>→ Mailing campagnes</li>
+          <li>→ Strategie</li>
+          <li>→ Social media</li>
+          <li>→ SEO marketing</li>
+          <li>→ Advertising</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== FOOTER ============================== -->
+<div style="background:var(--donker-paars); padding:60px 80px; display:flex; justify-content:space-between; align-items:flex-end;">
+  <div>
+    <img src="assets/Group-1.svg" alt="Wizarts" style="height:40px; margin-bottom:20px; filter:brightness(0) invert(1); display:block;" onerror="this.style.display='none'">
+    <p style="color:var(--licht-paars); font-size:13px; margin:0;">Wizarts — Brand Style Guide 2026</p>
+    <p style="color:rgba(255,255,255,0.3); font-size:12px; margin-top:4px;">Antwerpse Stwg 144, bus 101, 9080 Lochristi · info@wizarts.be · wizarts.be</p>
+  </div>
+  <div style="text-align:right;">
+    <p style="color:rgba(255,255,255,0.2); font-size:11px;">Gegenereerd via geautomatiseerde CSS-analyse</p>
+    <p style="color:rgba(255,255,255,0.2); font-size:11px; margin-top:2px;">26 mei 2026</p>
+  </div>
+</div>
+
+</body>
+</html>
