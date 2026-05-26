@@ -1519,21 +1519,76 @@ body.cursor-drag .c-ring {
 
 @media (max-width: 768px) {
   :root { --nav-h: 64px; }
-  .cards-grid { grid-template-columns: 1fr; }
-  .process-steps { grid-template-columns: 1fr 1fr; }
-  .pillars-grid { grid-template-columns: 1fr 1fr; }
-  .step-line { display: none; }
-  .footer-inner { grid-template-columns: 1fr; }
-  .hero-title { letter-spacing: -2px; }
+
+  /* ── Nav ── */
   .nav-links { display: none; }
-  .h-slide { width: 90vw; }
-  .h-slide-web, .h-slide-print { flex-direction: column; }
+  .btn-nav { font-size: 13px; padding: 10px 16px; }
+
+  /* ── Floating decorative objects ── */
+  .fl-sphere { width: clamp(160px, 55vw, 260px); }
+  .fl-x      { width: clamp(100px, 32vw, 180px); }
+  .fl-cube   { width: clamp(40px, 8vw, 70px); }
+  .fl-teal-shape { width: clamp(60px, 14vw, 100px); }
+
+  /* ── Hero ── */
+  .hero-title { letter-spacing: -2px; }
+  .hero-actions { flex-direction: column; align-items: center; }
+  .hero-actions .btn { width: 100%; justify-content: center; }
+
+  /* ── Grids ── */
+  .cards-grid    { grid-template-columns: 1fr; }
+  .process-steps { grid-template-columns: 1fr 1fr; }
+  .pillars-grid  { grid-template-columns: 1fr 1fr; }
+  .step-line { display: none; }
+
+  /* ── Services: disable horizontal scroll, stack vertically ── */
+  .h-track {
+    flex-direction: column;
+    height: auto;
+    transform: none !important; /* override GSAP on mobile */
+  }
+  .h-slide {
+    width: 100%;
+    height: auto;
+    padding: clamp(40px, 8vw, 72px) clamp(24px, 6vw, 48px);
+  }
+  .h-slide-web,
+  .h-slide-print { flex-direction: column; gap: 32px; }
   .h-slide-visual { max-width: 100%; width: 100%; }
+  .h-scroll-hint { display: none; }
+  .h-title { letter-spacing: -3px; }
+  .section-horizontal { padding: 0; }
+
+  /* ── Partnership ── */
+  .section-deco { display: none; }
+
+  /* ── Contact ── */
+  .contact-left { padding-bottom: 0; }
+  .contact-right { order: -1; } /* photo above text on mobile */
+  .person-img-wrap { width: min(220px, 65vw); }
+
+  /* ── Footer ── */
+  .footer-inner { grid-template-columns: 1fr; }
+  .footer-right { flex-direction: row; }
 }
 
 @media (max-width: 480px) {
+  /* ── Further collapse ── */
   .process-steps { grid-template-columns: 1fr; }
-  .pillars-grid { grid-template-columns: 1fr; }
+  .pillars-grid  { grid-template-columns: 1fr; }
+
+  /* ── Hide the smallest floaters to reduce clutter ── */
+  .fl-cube, .fl-teal { display: none; }
+
+  /* ── Buttons full-width ── */
+  .hero-actions .btn,
+  .contact-actions .btn { width: 100%; justify-content: center; }
+
+  /* ── Contact badges wrap tightly ── */
+  .contact-badges { gap: 10px; }
+
+  /* ── Slightly tighter card padding ── */
+  .card { padding: 24px; }
 }
 
 /* ── PERFORMANCE ─────────────────────────────────────── */

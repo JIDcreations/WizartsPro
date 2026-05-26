@@ -229,6 +229,9 @@ function initHorizontalScroll() {
   const track = document.getElementById('h-track');
   if (!track) return;
 
+  // On mobile the slides stack vertically — skip GSAP pinning entirely
+  if (window.innerWidth < 768) return;
+
   const getWidth = () => track.scrollWidth - window.innerWidth;
 
   const scrollTween = gsap.to(track, {
