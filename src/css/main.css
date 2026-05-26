@@ -1520,6 +1520,9 @@ body.cursor-drag .c-ring {
 @media (max-width: 768px) {
   :root { --nav-h: 64px; }
 
+  /* ── Cursor ── */
+  #cursor { display: none; }
+
   /* ── Nav ── */
   .nav-links { display: none; }
   .btn-nav { font-size: 13px; padding: 10px 16px; }
