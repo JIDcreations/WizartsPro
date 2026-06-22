@@ -19,24 +19,22 @@ gsap.ticker.lagSmoothing(0);
 ScrollTrigger.addEventListener('refresh', () => lenis.resize());
 
 // ── Boot sequence ──────────────────────────────────────────
-initLoader(() => {
-  initCursor();
+initCursor();
 
-  initHero();
-  initHeroParallax();
-  initNav();
-  initTicker();
-  initVoorWie();
-  initPartnership();
-  initHorizontalScroll();
-  initProcess();
-  initUsps();
-  initWaarom();
-  initContact();
-  initCounters();
+initHero();
+initHeroParallax();
+initNav();
+initTicker();
+initVoorWie();
+initPartnership();
+initHorizontalScroll();
+initProcess();
+initUsps();
+initWaarom();
+initContact();
+initCounters();
 
-  ScrollTrigger.refresh();
-});
+ScrollTrigger.refresh();
 
 /* ══════════════════════════════════════════
    HERO PARALLAX — GIF objects react to mouse
